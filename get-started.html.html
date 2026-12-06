@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Started | Telesales Express</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2370;--org:#ff5f2e;--bg:#efe8dc;--pill:#f7f2e8;--grad:linear-gradient(90deg,#e8c400 0%,#4fd0e6 55%,#d9500a 100%);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:28px;padding:18px 40px}
+.top img{height:44px;width:auto;display:block}
+.prog{flex:1;position:relative;height:16px;border-radius:999px;background:var(--grad);overflow:hidden}
+.prog i{position:absolute;top:0;bottom:0;right:0;left:20%;background:#f7f2e8;transition:left .45s ease}
+.x{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;border:0}
+.x:hover{background:var(--org)}
+main{padding:0 40px 40px}
+.card{max-width:1400px;margin:0 auto;background:var(--ink);color:#fff;border-radius:28px;padding:64px 40px 72px;min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center}
+.step{width:100%;max-width:720px;display:none;flex-direction:column;align-items:center;text-align:center}
+.step.on{display:flex;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,3.6vw,48px);font-weight:400;line-height:1.15;margin:0 0 38px;letter-spacing:-.01em;outline:0}
+.opts{width:100%;display:grid;gap:14px}
+.opt{width:100%;text-align:left;background:var(--pill);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:22px 34px;font-size:17px;font-weight:400;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.opt:hover{border-color:var(--org);transform:translateY(-1px)}
+.opt[aria-checked="true"]{background:var(--org);color:#fff}
+.fld{width:100%;background:var(--pill);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:22px 34px;font:inherit;font-size:17px;font-weight:400;outline:0}
+.fld::placeholder{color:#7b7f9e}
+.fld:focus{border-color:var(--org)}
+textarea.fld{border-radius:24px;min-height:150px;resize:vertical;line-height:1.5}
+.fld[aria-invalid="true"]{border-color:#ff8f6b;background:#fff1ea}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.stack{width:100%;display:grid;gap:14px}
+.acts{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.btn,.back{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 38px;font-size:16px;font-weight:500;border:0}
+.btn{background:var(--org);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.back{background:rgba(255,255,255,.14);color:#fff}
+.back:hover{background:rgba(255,255,255,.24)}
+.err{min-height:22px;margin:16px 0 0;font-size:15px;color:#ffb89f}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* booking screen */
+.book{width:100%;max-width:1300px;display:none;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start;text-align:left}
+.book.on{display:grid;animation:in .3s ease both}
+.book h1{margin-bottom:20px}
+.book p.lead{font-size:18px;line-height:1.6;opacity:.85;margin:0 0 36px;max-width:520px}
+.seen{font-size:15px;font-weight:500;margin:0 0 18px}
+.st{display:grid;gap:18px}
+.st div{display:flex;align-items:center;gap:16px}
+.st b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);font-weight:500;font-size:13px;flex:none;line-height:1}
+.st span{font-size:16px;opacity:.9}
+.frame{border-radius:22px;padding:6px;background:var(--grad)}
+.frame>div{background:#fff;border-radius:17px;overflow:hidden;min-height:700px}
+.calendly-inline-widget{min-width:300px;height:700px}
+.ph{display:grid;place-items:center;text-align:center;min-height:700px;color:var(--ink);padding:40px;font-size:16px;line-height:1.6}
+.ph b{display:block;font-size:20px;font-weight:500;margin-bottom:8px}
+.ph code{background:#efe8dc;padding:2px 8px;border-radius:6px;font-size:14px}
+@media (max-width:900px){
+ .top{padding:14px 18px;gap:14px}.top img{height:36px}
+ main{padding:0 12px 24px}
+ .card{padding:40px 18px 48px;border-radius:22px}
+ .row{grid-template-columns:1fr}
+ .opt,.fld{padding:18px 24px;font-size:16px}
+ .book{grid-template-columns:1fr;gap:30px}
+ .calendly-inline-widget,.frame>div,.ph{min-height:640px;height:640px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<!-- ============ SETTINGS: paste your two links here ============ -->
+<script>
+var FORMSPREE_ENDPOINT = "";   // e.g. "https://formspree.io/f/xxxxxxxx"
+var CALENDLY_URL       = "";   // e.g. "https://calendly.com/yourname/discovery-call"
+var HOME_URL           = "index.html";
+</script>
+<!-- ============================================================ -->
+<header class="top">
+<a href="index.html" id="logo" aria-label="Telesales Express home"><img src="data:image/png;base64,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" alt="Telesales Express"></a>
+<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="prog"><i id="cover"></i></div>
+<a class="x" href="index.html" aria-label="Close and return to the site"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></a>
+</header>
+<main><div class="card" id="card">
+
+<section class="step on" data-step="service" aria-labelledby="h-service">
+<h1 id="h-service" tabindex="-1">What service are you looking for?</h1>
+<div class="opts" role="radiogroup" aria-labelledby="h-service" data-key="service">
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Sales Development" data-slug="sales-development">Sales Development</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Sales Training" data-slug="sales-training">Sales Training</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Sales Outsourcing" data-slug="sales-outsourcing">Sales Outsourcing</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Digital Science" data-slug="digital-science">Digital Science</button>
+</div>
+</section>
+
+<section class="step" data-step="journey" aria-labelledby="h-journey">
+<h1 id="h-journey" tabindex="-1">What best describes where you are right now?</h1>
+<div class="opts" role="radiogroup" aria-labelledby="h-journey" data-key="journey">
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Actively looking for a partner">Actively looking for a partner</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Already working with a provider - looking to switch">Already working with a provider – looking to switch</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Already working with a provider - looking to add capacity">Already working with a provider – looking to add more capacity</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Just exploring">Just exploring</button>
+</div>
+<div class="acts"><button type="button" class="back" data-back>&larr; Back</button></div>
+</section>
+
+<section class="step" data-step="timing" aria-labelledby="h-timing">
+<h1 id="h-timing" tabindex="-1">How soon are you looking to get started?</h1>
+<div class="opts" role="radiogroup" aria-labelledby="h-timing" data-key="timing">
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Immediately">Immediately</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Next month">Next month</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Within 90 days">Within 90 days</button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Not sure - discovery phase">Not sure, I’m in discovery phase</button>
+</div>
+<div class="acts"><button type="button" class="back" data-back>&larr; Back</button></div>
+</section>
+
+<section class="step" data-step="email" aria-labelledby="h-email">
+<h1 id="h-email" tabindex="-1">Enter your professional email</h1>
+<div class="stack"><label class="sr" for="email">Professional email</label>
+<input class="fld" id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></div>
+<p class="err" id="err-email" role="alert"></p>
+<div class="acts"><button type="button" class="back" data-back>&larr; Back</button><button type="button" class="btn" id="next-email">Next</button></div>
+</section>
+
+<section class="step" data-step="details" aria-labelledby="h-details">
+<h1 id="h-details" tabindex="-1">You are almost there.<br>Fill in the final info below.</h1>
+<form class="stack" id="form" novalidate>
+<label class="sr" for="company">Company name</label>
+<input class="fld" id="company" autocomplete="organization" placeholder="*Company name" required>
+<div class="row">
+<div><label class="sr" for="fn">First name</label><input class="fld" id="fn" autocomplete="given-name" placeholder="*First name" required></div>
+<div><label class="sr" for="ln">Last name</label><input class="fld" id="ln" autocomplete="family-name" placeholder="*Last name" required></div>
+</div>
+<label class="sr" for="msg">Anything else you’d like to share</label>
+<textarea class="fld" id="msg" placeholder="Anything else you’d like to share before the meeting?"></textarea>
+<input class="hp" type="text" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="err-form" role="alert"></p>
+<div class="acts" style="margin-top:6px"><button type="button" class="back" data-back>&larr; Back</button><button type="submit" class="btn" id="submit">Submit</button></div>
+</form>
+</section>
+
+<section class="book" data-step="book" aria-labelledby="h-book">
+<div>
+<h1 id="h-book" tabindex="-1">Let’s talk: book a meeting</h1>
+<p class="lead">Thanks, we have your details. Pick the time that suits you and one of our team will walk you through how we would build your pipeline.</p>
+<p class="seen">Why teams work with us:</p>
+<div class="st">
+<div><b>2,500+</b><span>B2B clients served</span></div>
+<div><b>10+ yrs</b><span>Running outbound campaigns</span></div>
+<div><b>4.2/5</b><span>Industry ratings</span></div>
+</div>
+</div>
+<div class="frame"><div id="cal"></div></div>
+</section>
+
+</div></main>
+<script>
+(function(){
+var STEPS=["service","journey","timing","email","details"];
+var data={}, i=0, preselected=false, sending=false;
+var card=document.getElementById("card"), cover=document.getElementById("cover"), prog=document.getElementById("prog");
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function show(name,focus){
+  $$(".step,.book").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-step")===name)});
+  var idx=STEPS.indexOf(name), pct=idx<0?100:Math.round((idx+1)/STEPS.length*100);
+  cover.style.left=pct+"%"; prog.setAttribute("aria-valuenow",pct);
+  var h=$("[data-step="+name+"] h1"); if(h&&focus!==false){try{h.focus({preventScroll:true})}catch(e){h.focus()}}
+  window.scrollTo(0,0);
+}
+function go(n){i=n;show(STEPS[i])}
+function choose(group,btn){
+  $$(".opt",group).forEach(function(o){o.setAttribute("aria-checked",o===btn?"true":"false")});
+  data[group.getAttribute("data-key")]=btn.getAttribute("data-v");
+}
+$$(".opts").forEach(function(g){
+  g.addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b)return;
+    choose(g,b); setTimeout(function(){go(i+1)},180);
+  });
+});
+$$("[data-back]").forEach(function(b){b.addEventListener("click",function(){if(i>0)go(i-1)})});
+// pre-select a service from the page the visitor came from
+(function(){
+  var slug=window.__SERVICE__||new URLSearchParams(location.search).get("service");
+  if(!slug)return;
+  var b=$('.opt[data-slug="'+slug+'"]'); if(!b)return;
+  choose($(".opts[data-key=service]"),b); preselected=true; i=1; show("journey",false);
+})();
+// email step
+var email=$("#email"), errEmail=$("#err-email");
+function nextEmail(){
+  var v=email.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){email.setAttribute("aria-invalid","true");errEmail.textContent="Please enter a valid email address.";email.focus();return}
+  email.removeAttribute("aria-invalid");errEmail.textContent="";data.email=v;go(i+1);
+}
+$("#next-email").addEventListener("click",nextEmail);
+email.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();nextEmail()}});
+// final form
+var form=$("#form"), errForm=$("#err-form"), submit=$("#submit");
+form.addEventListener("submit",function(e){
+  e.preventDefault(); if(sending)return;
+  var f={company:$("#company"),first_name:$("#fn"),last_name:$("#ln")}, bad=null;
+  Object.keys(f).forEach(function(k){var el=f[k],ok=el.value.trim()!=="";if(ok)el.removeAttribute("aria-invalid");else{el.setAttribute("aria-invalid","true");bad=bad||el}});
+  if(bad){errForm.textContent="Please fill in the required fields.";bad.focus();return}
+  errForm.textContent="";
+  var payload={
+    _subject:"New qualified lead: "+(data.service||"Telesales Express"),
+    service:data.service||"",journey:data.journey||"",timing:data.timing||"",email:data.email||"",
+    company:f.company.value.trim(),first_name:f.first_name.value.trim(),last_name:f.last_name.value.trim(),
+    message:$("#msg").value.trim(),_gotcha:$("#gotcha").value,page:location.href
+  };
+  data.name=payload.first_name+" "+payload.last_name;
+  if($("#gotcha").value){done();return}           // bots fill the hidden field
+  if(!FORMSPREE_ENDPOINT){console.info("[Get Started] No FORMSPREE_ENDPOINT set. Lead not sent:",payload);done();return}
+  sending=true;submit.disabled=true;submit.textContent="Sending…";
+  fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+  .then(function(r){if(!r.ok)throw new Error("bad status");done()})
+  .catch(function(){errForm.innerHTML='We could not send that just now. Please try again, or email <a href="mailto:info@telesalesexpress.com" style="text-decoration:underline">info@telesalesexpress.com</a>.'})
+  .then(function(){sending=false;submit.disabled=false;submit.textContent="Submit"});
+});
+function done(){
+  show("book");
+  var cal=$("#cal");
+  if(!CALENDLY_URL){cal.innerHTML='<div class="ph"><div><b>Your Calendly calendar appears here</b>Add your link to <code>CALENDLY_URL</code> at the top of this file.</div></div>';return}
+  var q="name="+encodeURIComponent(data.name||"")+"&email="+encodeURIComponent(data.email||"")+"&hide_gdpr_banner=1";
+  var url=CALENDLY_URL+(CALENDLY_URL.indexOf("?")>-1?"&":"?")+q;
+  cal.innerHTML='<div class="calendly-inline-widget" data-url="'+url.replace(/"/g,"&quot;")+'"></div>';
+  var s=document.createElement("script");s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s);
+}
+})();
+</script>
+</body></html>
